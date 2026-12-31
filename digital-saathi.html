@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>डिजिटल साथी - Digital Saathi</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Baloo+2:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --saffron: #FF6B00;
+  --saffron-light: #FF8C38;
+  --saffron-pale: #FFF0E6;
+  --green: #138808;
+  --green-light: #2DB52D;
+  --green-pale: #E8F5E8;
+  --blue: #0066CC;
+  --blue-light: #3399FF;
+  --blue-pale: #E6F0FF;
+  --navy: #003366;
+  --gold: #FFB300;
+  --gold-light: #FFCC44;
+  --white: #FFFFFF;
+  --off-white: #FFF8F0;
+  --cream: #FFFAF5;
+  --text-dark: #1A1A2E;
+  --text-medium: #4A4A6A;
+  --text-light: #7A7A9A;
+  --bg: #F5F0E8;
+  --card-shadow: 0 4px 20px rgba(0,0,0,0.10);
+  --card-shadow-hover: 0 8px 32px rgba(0,0,0,0.16);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --font: 'Baloo 2', 'Noto Sans Devanagari', sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text-dark);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── PHONE FRAME ─── */
+#phone-frame {
+  max-width: 420px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: var(--cream);
+  position: relative;
+  overflow: hidden;
+}
+
+/* ─── SCREENS ─── */
+.screen {
+  display: none;
+  min-height: 100vh;
+  flex-direction: column;
+  animation: fadeIn 0.35s ease;
+}
+.screen.active { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity:0; transform:translateY(12px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes slideUp {
+  from { opacity:0; transform:translateY(30px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes pulse {
+  0%,100% { transform:scale(1); }
+  50% { transform:scale(1.06); }
+}
+@keyframes ripple {
+  0% { transform:scale(0); opacity:0.6; }
+  100% { transform:scale(4); opacity:0; }
+}
+@keyframes spin { to { transform:rotate(360deg); } }
+@keyframes bounce {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-6px); }
+}
+
+/* ═══════════════════════════════════════════
+   SCREEN 1 — LANGUAGE SELECTION
+═══════════════════════════════════════════ */
+#lang-screen {
+  background: linear-gradient(160deg, #FF6B00 0%, #FF8C38 30%, #FFB300 60%, #138808 100%);
+  position: relative;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 24px;
+  text-align: center;
+}
+#lang-screen::before {
+  content:'';
+  position:absolute; inset:0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.06'%3E%3Ccircle cx='30' cy='30' r='28'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;
+}
+.lang-logo {
+  font-size: 72px;
+  margin-bottom: 8px;
+  animation: bounce 2.5s ease-in-out infinite;
+}
+.lang-app-name {
+  font-size: 36px;
+  font-weight: 800;
+  color: white;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.25);
+  line-height: 1.1;
+}
+.lang-subtitle {
+  font-size: 14px;
+  color: rgba(255,255,255,0.85);
+  margin-top: 6px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+.lang-divider {
+  width: 60px; height: 3px;
+  background: rgba(255,255,255,0.5);
+  border-radius: 4px;
+  margin: 20px auto;
+}
+.lang-prompt {
+  color: white;
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+.lang-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  max-width: 280px;
+}
+.lang-card {
+  background: rgba(255,255,255,0.95);
+  border-radius: 18px;
+  padding: 20px 24px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  border: 3px solid transparent;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.15);
+  display: flex; align-items: center; gap: 16px;
+}
+.lang-card:hover, .lang-card:active {
+  transform: scale(1.04);
+  border-color: var(--gold);
+  box-shadow: 0 10px 32px rgba(0,0,0,0.2);
+}
+.lang-flag { font-size: 36px; }
+.lang-info { text-align: left; }
+.lang-name { font-size: 22px; font-weight: 800; color: var(--text-dark); }
+.lang-eng { font-size: 12px; color: var(--text-light); font-weight: 500; }
+
+.lang-tricolor {
+  display: flex; height: 6px; border-radius: 4px; overflow: hidden;
+  width: 80px; margin: 24px auto 0;
+}
+.lang-tricolor span { flex:1; }
+.tc-saffron { background: #FF6B00; }
+.tc-white { background: #FFFFFF; }
+.tc-green { background: #138808; }
+
+/* ═══════════════════════════════════════════
+   TOP BAR
+═══════════════════════════════════════════ */
+.top-bar {
+  background: linear-gradient(135deg, var(--saffron) 0%, #FF8C00 100%);
+  padding: 16px 20px 12px;
+  position: sticky; top:0; z-index:100;
+  box-shadow: 0 2px 16px rgba(255,107,0,0.3);
+}
+.top-bar-row1 {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.top-bar-logo { font-size: 28px; }
+.top-bar-title { font-size: 20px; font-weight: 800; color: white; }
+.top-bar-right { display: flex; gap: 8px; }
+.top-icon-btn {
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.2);
+  border: none; border-radius: 10px;
+  color: white; font-size: 18px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s;
+}
+.top-icon-btn:active { background: rgba(255,255,255,0.35); }
+
+.search-box {
+  background: white;
+  border-radius: 14px;
+  display: flex; align-items: center;
+  padding: 0 14px;
+  height: 42px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+}
+.search-box input {
+  flex:1; border:none; outline:none;
+  font-family: var(--font);
+  font-size: 15px; color: var(--text-dark);
+  background: transparent;
+}
+.search-box input::placeholder { color: var(--text-light); }
+.search-icon { color: var(--saffron); font-size: 18px; margin-right: 8px; }
+.search-mic { color: var(--green); font-size: 18px; margin-left: 8px; cursor: pointer; }
+
+/* ─── BOTTOM NAV ─── */
+.bottom-nav {
+  position: sticky; bottom:0;
+  background: white;
+  display: flex; align-items: center;
+  border-top: 2px solid #F0EDE8;
+  box-shadow: 0 -4px 20px rgba(0,0,0,0.08);
+  z-index: 100;
+}
+.nav-item {
+  flex:1; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 10px 4px 8px;
+  cursor: pointer; border: none; background: transparent;
+  transition: all 0.2s;
+  gap: 3px;
+}
+.nav-item .nav-icon { font-size: 22px; transition: transform 0.2s; }
+.nav-item .nav-label { font-size: 10px; font-weight: 600; color: var(--text-light); font-family: var(--font); }
+.nav-item.active .nav-icon { transform: scale(1.15); }
+.nav-item.active .nav-label { color: var(--saffron); font-weight: 700; }
+.nav-item.nav-ai {
+  background: linear-gradient(135deg, var(--saffron), var(--green));
+  border-radius: 18px; margin: 6px; padding: 8px 12px;
+  box-shadow: 0 4px 16px rgba(255,107,0,0.4);
+}
+.nav-item.nav-ai .nav-label { color: white; }
+.nav-item.nav-ai .nav-icon { transform: scale(1.2); }
+
+/* ─── SCROLL AREA ─── */
+.scroll-area {
+  flex: 1; overflow-y: auto;
+  padding: 0 0 80px;
+  -webkit-overflow-scrolling: touch;
+}
+.scroll-area::-webkit-scrollbar { display: none; }
+
+/* ═══════════════════════════════════════════
+   HOME SCREEN
+═══════════════════════════════════════════ */
+.daily-tip {
+  margin: 16px;
+  background: linear-gradient(135deg, #FFF3E0, #E8F5E9);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  border-left: 5px solid var(--gold);
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.tip-icon { font-size: 28px; flex-shrink:0; }
+.tip-label { font-size: 11px; font-weight: 700; color: var(--saffron); text-transform: uppercase; letter-spacing: 0.5px; }
+.tip-text { font-size: 14px; color: var(--text-dark); line-height: 1.5; margin-top: 3px; font-weight: 500; }
+
+.section-title {
+  font-size: 16px; font-weight: 700; color: var(--text-dark);
+  padding: 4px 16px 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.section-title .sticker {
+  background: var(--saffron-pale);
+  color: var(--saffron);
+  font-size: 12px; font-weight: 700;
+  padding: 2px 8px; border-radius: 20px;
+}
+
+/* POPULAR TOPICS - horizontal scroll */
+.popular-scroll {
+  padding: 0 16px 4px;
+  display: flex; gap: 10px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.popular-scroll::-webkit-scrollbar { display: none; }
+.pop-chip {
+  flex-shrink:0;
+  background: white;
+  border: 2px solid var(--saffron-pale);
+  border-radius: 30px;
+  padding: 8px 14px;
+  font-size: 13px; font-weight: 600;
+  color: var(--text-dark);
+  cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.pop-chip:active { background: var(--saffron-pale); border-color: var(--saffron); }
+
+/* MAIN GRID */
+.cat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 8px 16px;
+}
+.cat-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 18px 14px;
+  cursor: pointer;
+  box-shadow: var(--card-shadow);
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid transparent;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.cat-card::before {
+  content:'';
+  position: absolute; top:-20px; right:-20px;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  opacity: 0.08;
+}
+.cat-card:active {
+  transform: scale(0.97);
+  box-shadow: var(--card-shadow-hover);
+}
+.cat-card.highlighted {
+  background: linear-gradient(135deg, var(--saffron) 0%, var(--green) 100%);
+  grid-column: span 2;
+  flex-direction: row; align-items: center;
+  padding: 20px 20px;
+  border: none;
+}
+.cat-card.emergency-card {
+  background: linear-gradient(135deg, #FF1744, #D50000);
+  border: none;
+}
+.cat-icon { font-size: 36px; }
+.cat-card.highlighted .cat-icon { font-size: 42px; }
+.cat-name {
+  font-size: 13px; font-weight: 700;
+  color: var(--text-dark); line-height: 1.3;
+}
+.cat-card.highlighted .cat-name,
+.cat-card.emergency-card .cat-name { color: white; font-size: 16px; }
+.cat-desc {
+  font-size: 11px; color: var(--text-light); line-height: 1.3; font-weight: 500;
+}
+.cat-card.highlighted .cat-desc { color: rgba(255,255,255,0.85); font-size: 12px; }
+.cat-card.emergency-card .cat-desc { color: rgba(255,255,255,0.9); font-size: 11px; }
+.cat-arrow {
+  position: absolute; right: 12px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px; color: rgba(255,255,255,0.7);
+}
+.cat-badge {
+  background: var(--gold); color: white;
+  font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 20px;
+  align-self: flex-start;
+}
+
+/* SCHEME COLORS */
+.cc-orange::before { background: var(--saffron); }
+.cc-red::before { background: #F44336; }
+.cc-blue::before { background: var(--blue); }
+.cc-purple::before { background: #9C27B0; }
+.cc-teal::before { background: #009688; }
+.cc-indigo::before { background: #3F51B5; }
+.cc-green::before { background: var(--green); }
+
+/* ═══════════════════════════════════════════
+   CATEGORY / CONTENT SCREEN
+═══════════════════════════════════════════ */
+.content-top {
+  padding: 16px 20px 20px;
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.content-back {
+  width: 40px; height: 40px; flex-shrink:0;
+  background: rgba(255,255,255,0.25);
+  border: none; border-radius: 12px;
+  color: white; font-size: 20px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.content-title { font-size: 22px; font-weight: 800; color: white; line-height: 1.2; }
+.content-subtitle { font-size: 13px; color: rgba(255,255,255,0.8); margin-top: 3px; }
+
+.content-body { padding: 0 16px 20px; }
+
+/* GUIDE CARD */
+.guide-card {
+  background: white;
+  border-radius: var(--radius);
+  margin-bottom: 14px;
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+}
+.guide-card:active { box-shadow: var(--card-shadow-hover); }
+.guide-header {
+  padding: 16px;
+  display: flex; align-items: center; gap: 12px;
+  border-bottom: 2px solid var(--saffron-pale);
+}
+.guide-num {
+  width: 32px; height: 32px; flex-shrink:0;
+  background: linear-gradient(135deg, var(--saffron), var(--green));
+  border-radius: 10px;
+  color: white; font-size: 14px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.guide-title { font-size: 15px; font-weight: 700; color: var(--text-dark); flex:1; }
+.guide-expand { color: var(--text-light); font-size: 18px; transition: transform 0.3s; }
+.guide-card.open .guide-expand { transform: rotate(180deg); }
+
+.guide-content { display: none; padding: 16px; }
+.guide-card.open .guide-content { display: block; }
+
+.guide-step {
+  display: flex; gap: 10px; margin-bottom: 12px; align-items: flex-start;
+}
+.step-num {
+  width: 24px; height: 24px; flex-shrink:0;
+  background: var(--saffron-pale);
+  color: var(--saffron);
+  border-radius: 8px;
+  font-size: 12px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+}
+.step-text { font-size: 14px; color: var(--text-dark); line-height: 1.5; font-weight: 500; flex:1; }
+
+.tip-box {
+  background: var(--green-pale);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 10px;
+  border-left: 4px solid var(--green);
+}
+.tip-box-title { font-size: 12px; font-weight: 700; color: var(--green); margin-bottom: 6px; }
+.tip-box-item {
+  font-size: 13px; color: var(--text-dark);
+  display: flex; gap: 6px; margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.warn-box {
+  background: #FFF3E0;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-top: 10px;
+  border-left: 4px solid var(--saffron);
+}
+.warn-box-title { font-size: 12px; font-weight: 700; color: var(--saffron); margin-bottom: 6px; }
+
+.feedback-row {
+  display: flex; gap: 10px; margin-top: 14px;
+}
+.fb-btn {
+  flex:1; padding: 10px;
+  border-radius: 12px; border: 2px solid;
+  font-size: 14px; font-weight: 700;
+  font-family: var(--font);
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.fb-yes { border-color: var(--green); color: var(--green); background: var(--green-pale); }
+.fb-no { border-color: #F44336; color: #F44336; background: #FFEBEE; }
+.fb-btn:active { transform: scale(0.96); }
+.fb-btn.selected.fb-yes { background: var(--green); color: white; }
+.fb-btn.selected.fb-no { background: #F44336; color: white; }
+
+.share-btn {
+  width: 100%; padding: 12px;
+  background: linear-gradient(135deg, #25D366, #128C7E);
+  border: none; border-radius: 14px;
+  color: white; font-size: 14px; font-weight: 700;
+  font-family: var(--font);
+  cursor: pointer; margin-top: 10px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  box-shadow: 0 4px 16px rgba(37,211,102,0.35);
+}
+
+/* ═══════════════════════════════════════════
+   AI SCREEN
+═══════════════════════════════════════════ */
+#ai-screen .top-bar {
+  background: linear-gradient(135deg, #1a1a2e, #16213e);
+  box-shadow: 0 2px 16px rgba(0,0,0,0.3);
+}
+.ai-top-row {
+  display: flex; align-items: center; gap: 10px;
+}
+.ai-status {
+  display: flex; align-items: center; gap: 6px;
+  margin-top: 6px;
+}
+.ai-dot {
+  width: 8px; height: 8px;
+  background: var(--green-light);
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+.ai-status-text { font-size: 12px; color: rgba(255,255,255,0.7); font-weight: 500; }
+
+.ai-chat-area {
+  flex:1; overflow-y: auto;
+  padding: 16px;
+  display: flex; flex-direction: column; gap: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+.ai-chat-area::-webkit-scrollbar { display: none; }
+
+.chat-bubble {
+  max-width: 85%;
+  border-radius: 18px;
+  padding: 12px 16px;
+  font-size: 14px; line-height: 1.6; font-weight: 500;
+}
+.chat-bubble.bot {
+  background: white;
+  color: var(--text-dark);
+  border-bottom-left-radius: 6px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  align-self: flex-start;
+}
+.chat-bubble.user {
+  background: linear-gradient(135deg, var(--saffron), #FF8C38);
+  color: white;
+  border-bottom-right-radius: 6px;
+  align-self: flex-end;
+  box-shadow: 0 2px 12px rgba(255,107,0,0.3);
+}
+.bot-avatar {
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, var(--saffron), var(--green));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; margin-bottom: 6px;
+}
+
+.ai-ext-btns {
+  display: flex; gap: 8px;
+  padding: 0 16px 12px;
+}
+.ext-btn {
+  flex:1; padding: 10px 6px;
+  border-radius: 12px; border: 2px solid;
+  font-size: 11px; font-weight: 700;
+  font-family: var(--font);
+  cursor: pointer; text-align: center;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: flex; flex-direction: column;
+  align-items: center; gap: 2px;
+}
+.ext-gpt { border-color: #10a37f; color: #10a37f; background: #f0faf6; }
+.ext-gem { border-color: #4285f4; color: #4285f4; background: #f0f4ff; }
+.ext-perp { border-color: #9C27B0; color: #9C27B0; background: #f9f0ff; }
+.ext-btn:active { transform: scale(0.97); opacity: 0.85; }
+.ext-btn-icon { font-size: 18px; }
+
+.ai-input-area {
+  background: white;
+  padding: 12px 16px;
+  border-top: 2px solid #F0EDE8;
+  display: flex; gap: 10px; align-items: flex-end;
+}
+.ai-input-box {
+  flex:1;
+  background: var(--bg);
+  border: 2px solid transparent;
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-family: var(--font);
+  font-size: 14px; color: var(--text-dark);
+  resize: none; outline: none;
+  min-height: 44px; max-height: 120px;
+  line-height: 1.4;
+  transition: border-color 0.2s;
+}
+.ai-input-box:focus { border-color: var(--saffron); }
+.ai-mic-btn, .ai-send-btn {
+  width: 44px; height: 44px; flex-shrink:0;
+  border: none; border-radius: 12px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  font-size: 20px; transition: all 0.2s;
+}
+.ai-mic-btn { background: var(--blue-pale); color: var(--blue); }
+.ai-mic-btn.listening { background: var(--blue); color: white; animation: pulse 1s ease-in-out infinite; }
+.ai-send-btn { background: linear-gradient(135deg, var(--saffron), #FF8C38); color: white; box-shadow: 0 3px 12px rgba(255,107,0,0.4); }
+.ai-send-btn:active { transform: scale(0.92); }
+
+.loading-dots { display: flex; gap: 5px; align-items: center; padding: 4px 0; }
+.loading-dots span {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--saffron);
+  animation: bounce 1.2s ease-in-out infinite;
+}
+.loading-dots span:nth-child(2) { animation-delay: 0.2s; background: var(--gold); }
+.loading-dots span:nth-child(3) { animation-delay: 0.4s; background: var(--green); }
+
+/* ═══════════════════════════════════════════
+   EMERGENCY SCREEN
+═══════════════════════════════════════════ */
+#emergency-screen .top-bar {
+  background: linear-gradient(135deg, #C62828, #D32F2F);
+  box-shadow: 0 2px 16px rgba(198,40,40,0.4);
+}
+.emerg-banner {
+  margin: 16px;
+  background: linear-gradient(135deg, #FF1744, #D50000);
+  border-radius: var(--radius);
+  padding: 16px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 6px 24px rgba(255,23,68,0.4);
+}
+.emerg-banner-icon { font-size: 40px; margin-bottom: 6px; }
+.emerg-banner-title { font-size: 18px; font-weight: 800; }
+.emerg-banner-sub { font-size: 12px; opacity: 0.85; margin-top: 4px; }
+
+.emerg-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 12px; padding: 0 16px;
+}
+.emerg-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 18px 14px;
+  text-align: center;
+  box-shadow: var(--card-shadow);
+  cursor: pointer;
+  transition: all 0.25s;
+  border: 3px solid transparent;
+}
+.emerg-card:active { transform: scale(0.96); }
+.emerg-icon { font-size: 38px; margin-bottom: 8px; }
+.emerg-name { font-size: 13px; font-weight: 700; color: var(--text-dark); }
+.emerg-num {
+  font-size: 22px; font-weight: 800;
+  margin: 6px 0;
+}
+.emerg-call-btn {
+  background: var(--green);
+  color: white;
+  border: none; border-radius: 30px;
+  padding: 7px 18px;
+  font-family: var(--font);
+  font-size: 13px; font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+  margin: 8px auto 0;
+  transition: all 0.2s;
+}
+.emerg-call-btn:active { transform: scale(0.95); background: var(--green-light); }
+
+/* ═══════════════════════════════════════════
+   BOOKMARKS SCREEN
+═══════════════════════════════════════════ */
+.bm-empty {
+  text-align: center; padding: 60px 30px;
+}
+.bm-empty-icon { font-size: 64px; margin-bottom: 16px; opacity: 0.5; }
+.bm-empty-text { font-size: 16px; color: var(--text-light); font-weight: 600; }
+
+.bm-item {
+  background: white;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin: 0 16px 10px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: var(--card-shadow);
+  cursor: pointer;
+}
+.bm-icon { font-size: 28px; }
+.bm-info { flex:1; }
+.bm-title { font-size: 14px; font-weight: 700; color: var(--text-dark); }
+.bm-cat { font-size: 11px; color: var(--text-light); font-weight: 500; margin-top: 2px; }
+.bm-remove { color: #F44336; font-size: 20px; background: none; border: none; cursor: pointer; }
+
+/* ═══════════════════════════════════════════
+   HELP SCREEN
+═══════════════════════════════════════════ */
+.help-card {
+  background: white;
+  border-radius: var(--radius);
+  padding: 16px;
+  margin: 0 16px 12px;
+  box-shadow: var(--card-shadow);
+}
+.help-card-title {
+  font-size: 15px; font-weight: 700; color: var(--text-dark);
+  display: flex; align-items: center; gap: 8px;
+  margin-bottom: 10px;
+}
+.help-step {
+  display: flex; gap: 10px; margin-bottom: 10px;
+}
+
+/* ═══════════════════════════════════════════
+   UTILITY
+═══════════════════════════════════════════ */
+.tag { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 20px; }
+.tag-new { background: #E8F5E9; color: var(--green); }
+.tag-hot { background: #FFF3E0; color: var(--saffron); }
+
+.toast {
+  position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%);
+  background: #333; color: white;
+  padding: 10px 20px; border-radius: 30px;
+  font-size: 13px; font-weight: 600;
+  z-index: 9999; opacity: 0;
+  transition: opacity 0.3s;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.toast.show { opacity: 1; }
+
+.spinner {
+  width: 20px; height: 20px;
+  border: 3px solid rgba(255,255,255,0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: inline-block;
+}
+
+/* Screen-specific gradient headers */
+.header-saffron { background: linear-gradient(135deg, var(--saffron), var(--saffron-light)); }
+.header-red { background: linear-gradient(135deg, #E53935, #B71C1C); }
+.header-blue { background: linear-gradient(135deg, #1565C0, #0D47A1); }
+.header-purple { background: linear-gradient(135deg, #7B1FA2, #4A148C); }
+.header-teal { background: linear-gradient(135deg, #00897B, #004D40); }
+.header-indigo { background: linear-gradient(135deg, #303F9F, #1A237E); }
+.header-green { background: linear-gradient(135deg, var(--green), #0a5e06); }
+.header-dark { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+.header-emergency { background: linear-gradient(135deg, #C62828, #B71C1C); }
+.header-bookmark { background: linear-gradient(135deg, var(--gold), #F57F17); }
+.header-help { background: linear-gradient(135deg, var(--blue), #003c8f); }
+</style>
+</head>
+<body>
+<div id="phone-frame">
+
+<!-- ══════════════════════════════════
+     SCREEN: LANGUAGE SELECTION
+══════════════════════════════════ -->
+<div id="lang-screen" class="screen active">
+  <div class="lang-logo">📱🤝</div>
+  <div class="lang-app-name">डिजिटल साथी</div>
+  <div class="lang-app-name" style="font-size:22px;color:rgba(255,255,255,0.9)">Digital Saathi</div>
+  <div class="lang-divider"></div>
+  <div class="lang-prompt">आपली भाषा निवडा<br><small style="font-weight:500;font-size:14px">अपनी भाषा चुनें</small></div>
+  <div class="lang-cards">
+    <div class="lang-card" onclick="setLang('mr')">
+      <div class="lang-flag">🟠</div>
+      <div class="lang-info">
+        <div class="lang-name">मराठी</div>
+        <div class="lang-eng">Marathi</div>
+      </div>
+      <div style="margin-left:auto;font-size:22px;">→</div>
+    </div>
+    <div class="lang-card" onclick="setLang('hi')">
+      <div class="lang-flag">🟢</div>
+      <div class="lang-info">
+        <div class="lang-name">हिंदी</div>
+        <div class="lang-eng">Hindi</div>
+      </div>
+      <div style="margin-left:auto;font-size:22px;">→</div>
+    </div>
+  </div>
+  <div class="lang-tricolor">
+    <span class="tc-saffron"></span>
+    <span class="tc-white"></span>
+    <span class="tc-green"></span>
+  </div>
+  <div style="color:rgba(255,255,255,0.6);font-size:11px;margin-top:12px;">भारत सरकार डिजिटल अभियान | Digital India</div>
+</div>
+
+<!-- ══════════════════════════════════
+     SCREEN: HOME
+══════════════════════════════════ -->
+<div id="home-screen" class="screen">
+  <div class="top-bar">
+    <div class="top-bar-row1">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="top-bar-logo">📱🤝</div>
+        <div>
+          <div class="top-bar-title" id="home-title">डिजिटल साथी</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.8);font-weight:500" id="home-tagline">तुमचा डिजिटल मित्र</div>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <button class="top-icon-btn" onclick="switchLang()" title="भाषा बदला">🔄</button>
+        <button class="top-icon-btn" onclick="showScreen('bookmark-screen')">⭐</button>
+      </div>
+    </div>
+    <div class="search-box">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search-input" placeholder="शोधा..." oninput="doSearch(this.value)">
+      <span class="search-mic" onclick="startVoice('search')">🎤</span>
+    </div>
+  </div>
+
+  <div class="scroll-area" id="home-scroll">
+    <!-- Daily Tip -->
+    <div class="daily-tip">
+      <div class="tip-icon">💡</div>
+      <div>
+        <div class="tip-label" id="tip-label">आजची टीप</div>
+        <div class="tip-text" id="daily-tip-text">कोणीही फोनवर OTP विचारला तर कधीही सांगू नका. बँक किंवा सरकार कधीच OTP मागत नाही.</div>
+      </div>
+    </div>
+
+    <!-- Popular Topics -->
+    <div class="section-title">⭐ <span id="popular-label">लोकप्रिय विषय</span> <span class="sticker" id="popular-sticker">नवीन</span></div>
+    <div class="popular-scroll" id="popular-scroll">
+      <div class="pop-chip" onclick="openContent('upi')">💸 UPI पेमेंट</div>
+      <div class="pop-chip" onclick="openContent('otp')">🔐 OTP सुरक्षा</div>
+      <div class="pop-chip" onclick="openContent('pmkisan')">🌾 PM किसान</div>
+      <div class="pop-chip" onclick="openContent('job')">💼 नोकरी शोधा</div>
+      <div class="pop-chip" onclick="openContent('fake')">⚠️ फसवणूक टाळा</div>
+    </div>
+
+    <!-- Categories -->
+    <div class="section-title" style="margin-top:8px;">📚 <span id="cats-label">सर्व श्रेणी</span></div>
+    
+    <!-- AI CARD - Full width highlighted -->
+    <div style="padding:0 16px 8px;">
+      <div class="cat-card highlighted" onclick="showScreen('ai-screen')">
+        <div class="cat-icon">🤖</div>
+        <div style="flex:1;margin-left:8px;">
+          <div class="cat-name" id="ai-card-name">AI साथी से पूछें</div>
+          <div class="cat-desc" id="ai-card-desc">हिंदी / मराठी में प्रश्न पूछें</div>
+          <div style="margin-top:6px;"><span class="tag tag-new" style="background:rgba(255,255,255,0.25);color:white;">✨ AI Powered</span></div>
+        </div>
+        <div style="font-size:28px;color:rgba(255,255,255,0.8)">→</div>
+      </div>
+    </div>
+
+    <div class="cat-grid" id="cat-grid">
+      <div class="cat-card cc-orange" onclick="openCategory('payments')">
+        <div class="cat-icon">💸</div>
+        <div class="cat-name" id="cn-pay">डिजिटल पेमेंट</div>
+        <div class="cat-desc" id="cd-pay">UPI, QR कोड, पैसे पाठवणे</div>
+      </div>
+      <div class="cat-card cc-red" onclick="openCategory('cyber')">
+        <div class="cat-icon">🔐</div>
+        <div class="cat-name" id="cn-cyber">सायबर सुरक्षा</div>
+        <div class="cat-desc" id="cd-cyber">फ्रॉड, OTP, स्कॅम</div>
+      </div>
+      <div class="cat-card cc-blue" onclick="openCategory('govt')">
+        <div class="cat-icon">🏛️</div>
+        <div class="cat-name" id="cn-govt">सरकारी योजना</div>
+        <div class="cat-desc" id="cd-govt">PM योजना, अर्ज करा</div>
+      </div>
+      <div class="cat-card cc-purple" onclick="openCategory('mobile')">
+        <div class="cat-icon">📱</div>
+        <div class="cat-name" id="cn-mob">मोबाईल वापर</div>
+        <div class="cat-desc" id="cd-mob">WhatsApp, Photos, Settings</div>
+      </div>
+      <div class="cat-card cc-teal" onclick="openCategory('learning')">
+        <div class="cat-icon">🎓</div>
+        <div class="cat-name" id="cn-learn">ऑनलाईन शिक्षण</div>
+        <div class="cat-desc" id="cd-learn">YouTube, DIKSHA, e-books</div>
+      </div>
+      <div class="cat-card cc-indigo" onclick="openCategory('jobs')">
+        <div class="cat-icon">💼</div>
+        <div class="cat-name" id="cn-job">नोकरी & कौशल्य</div>
+        <div class="cat-desc" id="cd-job">Jobs, Skill India</div>
+      </div>
+      <div class="cat-card cc-green" onclick="openCategory('agri')">
+        <div class="cat-icon">🌾</div>
+        <div class="cat-name" id="cn-agri">शेती माहिती</div>
+        <div class="cat-desc" id="cd-agri">हवामान, बाजारभाव</div>
+      </div>
+      <div class="cat-card emergency-card" onclick="showScreen('emergency-screen')">
+        <div class="cat-icon">🚨</div>
+        <div class="cat-name" id="cn-emerg">आपत्कालीन</div>
+        <div class="cat-desc">100, 102, 1930</div>
+      </div>
+    </div>
+    <div style="height:16px;"></div>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-item active" onclick="showHome()">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label" id="nav-home">मुख्यपृष्ठ</span>
+    </button>
+    <button class="nav-item" onclick="showScreen('ai-screen')">
+      <span class="nav-icon">🤖</span>
+      <span class="nav-label" id="nav-ai">AI साथी</span>
+    </button>
+    <button class="nav-item" onclick="showScreen('bookmark-screen')">
+      <span class="nav-icon">⭐</span>
+      <span class="nav-label" id="nav-bm">जतन केलेले</span>
+    </button>
+    <button class="nav-item" onclick="showScreen('help-screen')">
+      <span class="nav-icon">❓</span>
+      <span class="nav-label" id="nav-help">मदत</span>
+    </button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SCREEN: CATEGORY CONTENT
+══════════════════════════════════ -->
+<div id="content-screen" class="screen">
+  <div class="top-bar" id="content-header-bar">
+    <div class="content-top" style="padding:0;">
+      <div style="display:flex;align-items:center;gap:12px;width:100%;">
+        <button class="content-back" onclick="goBack()">←</button>
+        <div>
+          <div class="content-title" id="content-screen-title">Loading...</div>
+          <div class="content-subtitle" id="content-screen-sub"></div>
+        </div>
+        <button class="top-icon-btn" onclick="toggleBookmark()" style="margin-left:auto;" id="bm-toggle-btn">⭐</button>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-area content-body" id="content-body-area"></div>
+</div>
+
+<!-- ══════════════════════════════════
+     SCREEN: AI ASSISTANT
+══════════════════════════════════ -->
+<div id="ai-screen" class="screen">
+  <div class="top-bar header-dark">
+    <div class="top-bar-row1">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="content-back" onclick="goBack()">←</button>
+        <div class="top-bar-logo">🤖</div>
+        <div>
+          <div class="top-bar-title" id="ai-screen-title">AI साथी</div>
+          <div class="ai-status">
+            <div class="ai-dot"></div>
+            <div class="ai-status-text" id="ai-status-text">ऑनलाईन आहे</div>
+          </div>
+        </div>
+      </div>
+      <button class="top-icon-btn" onclick="clearChat()">🗑️</button>
+    </div>
+  </div>
+
+  <div class="ai-chat-area" id="chat-area">
+    <div>
+      <div class="bot-avatar">🤖</div>
+      <div class="chat-bubble bot" id="ai-welcome-msg">
+        नमस्कार! 🙏 मी तुमचा डिजिटल साथी आहे.<br><br>
+        तुम्हाला कोणताही प्रश्न विचारा — UPI, सरकारी योजना, मोबाईल वापर किंवा इतर कुठलाही विषय.<br><br>
+        मी मराठी आणि हिंदी मध्ये उत्तर देईन! 😊
+      </div>
+    </div>
+  </div>
+
+  <div class="ai-ext-btns">
+    <a class="ext-btn ext-gpt" id="gpt-btn" href="#" onclick="openExtAI('chatgpt');return false;">
+      <span class="ext-btn-icon">🟢</span>ChatGPT
+    </a>
+    <a class="ext-btn ext-gem" id="gem-btn" href="#" onclick="openExtAI('gemini');return false;">
+      <span class="ext-btn-icon">💎</span>Gemini
+    </a>
+    <a class="ext-btn ext-perp" id="perp-btn" href="#" onclick="openExtAI('perplexity');return false;">
+      <span class="ext-btn-icon">🔮</span>Perplexity
+    </a>
+  </div>
+
+  <div class="ai-input-area">
+    <button class="ai-mic-btn" id="ai-mic-btn" onclick="startVoice('ai')">🎤</button>
+    <textarea class="ai-input-box" id="ai-input" placeholder="येथे प्रश्न लिहा..." rows="1" onkeydown="handleAiKey(event)"></textarea>
+    <button class="ai-send-btn" onclick="sendAiMessage()">➤</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SCREEN: EMERGENCY
+══════════════════════════════════ -->
+<div id="emergency-screen" class="screen">
+  <div class="top-bar header-emergency">
+    <div class="top-bar-row1">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="content-back" onclick="goBack()">←</button>
+        <div class="top-bar-logo">🚨</div>
+        <div class="top-bar-title" id="emerg-title">आपत्कालीन सेवा</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-area">
+    <div class="emerg-banner">
+      <div class="emerg-banner-icon">🆘</div>
+      <div class="emerg-banner-title" id="emerg-banner-title">संकट असेल तर लगेच कॉल करा!</div>
+      <div class="emerg-banner-sub" id="emerg-banner-sub">हे सर्व नंबर 24 तास उपलब्ध आहेत</div>
+    </div>
+    <div class="emerg-grid">
+      <div class="emerg-card">
+        <div class="emerg-icon">👮</div>
+        <div class="emerg-name" id="e-police">पोलीस</div>
+        <div class="emerg-num" style="color:#1565C0">100</div>
+        <button class="emerg-call-btn" onclick="callNumber('100')">📞 कॉल करा</button>
+      </div>
+      <div class="emerg-card">
+        <div class="emerg-icon">🚑</div>
+        <div class="emerg-name" id="e-amb">रुग्णवाहिका</div>
+        <div class="emerg-num" style="color:#C62828">102</div>
+        <button class="emerg-call-btn" onclick="callNumber('102')">📞 कॉल करा</button>
+      </div>
+      <div class="emerg-card">
+        <div class="emerg-icon">🚒</div>
+        <div class="emerg-name" id="e-fire">अग्निशमन</div>
+        <div class="emerg-num" style="color:#E65100">101</div>
+        <button class="emerg-call-btn" onclick="callNumber('101')">📞 कॉल करा</button>
+      </div>
+      <div class="emerg-card">
+        <div class="emerg-icon">👩</div>
+        <div class="emerg-name" id="e-women">महिला हेल्पलाईन</div>
+        <div class="emerg-num" style="color:#AD1457">1091</div>
+        <button class="emerg-call-btn" onclick="callNumber('1091')">📞 कॉल करा</button>
+      </div>
+      <div class="emerg-card" style="grid-column:span 2; border: 3px solid #FF6B00;">
+        <div class="emerg-icon">💻</div>
+        <div class="emerg-name" id="e-cyber">सायबर फसवणूक हेल्पलाईन</div>
+        <div class="emerg-num" style="color:var(--saffron)">1930</div>
+        <button class="emerg-call-btn" style="background:var(--saffron)" onclick="callNumber('1930')">📞 कॉल करा</button>
+      </div>
+    </div>
+    <div style="margin:16px;">
+      <div class="tip-box">
+        <div class="tip-box-title" id="emerg-safety-title">🛡️ सुरक्षा टिप्स</div>
+        <div class="tip-box-item">🔒 OTP कधीही कुणाला सांगू नका</div>
+        <div class="tip-box-item">📵 अनोळखी लिंकवर क्लिक करू नका</div>
+        <div class="tip-box-item">💰 पैसे देण्याआधी व्यक्ती ओळखा</div>
+        <div class="tip-box-item">📞 संशयास्पद कॉल आल्यास 1930 वर कळवा</div>
+      </div>
+    </div>
+    <div style="height:24px;"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     SCREEN: BOOKMARKS
+══════════════════════════════════ -->
+<div id="bookmark-screen" class="screen">
+  <div class="top-bar header-bookmark">
+    <div class="top-bar-row1">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="content-back" onclick="goBack()">←</button>
+        <div class="top-bar-logo">⭐</div>
+        <div class="top-bar-title" id="bm-title">जतन केलेले</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-area" id="bm-list" style="padding-top:16px;"></div>
+</div>
+
+<!-- ══════════════════════════════════
+     SCREEN: HELP
+══════════════════════════════════ -->
+<div id="help-screen" class="screen">
+  <div class="top-bar header-help">
+    <div class="top-bar-row1">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button class="content-back" onclick="goBack()">←</button>
+        <div class="top-bar-logo">❓</div>
+        <div class="top-bar-title" id="help-title">मदत केंद्र</div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-area" style="padding-top:16px;" id="help-body"></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+</div><!-- /phone-frame -->
+
+<script>
+// ══════════════════════════════════════════
+// STATE & DATA
+// ══════════════════════════════════════════
+let currentLang = 'mr';
+let screenHistory = ['home-screen'];
+let currentCategory = null;
+let currentContent = null;
+let bookmarks = JSON.parse(localStorage.getItem('ds_bookmarks') || '[]');
+let chatHistory = [];
+let isListening = false;
+let recognition = null;
+
+const T = {
+  mr: {
+    home_title: 'डिजिटल साथी', home_tagline: 'तुमचा डिजिटल मित्र',
+    tip_label: 'आजची टीप', popular_label: 'लोकप्रिय विषय', popular_sticker: 'नवीन',
+    cats_label: 'सर्व श्रेणी',
+    ai_card_name: 'AI साथीला विचारा', ai_card_desc: 'मराठी / हिंदी मध्ये प्रश्न विचारा',
+    cn_pay: 'डिजिटल पेमेंट', cd_pay: 'UPI, QR कोड, पैसे पाठवणे',
+    cn_cyber: 'सायबर सुरक्षा', cd_cyber: 'फ्रॉड, OTP, स्कॅम',
+    cn_govt: 'सरकारी योजना', cd_govt: 'PM योजना, अर्ज करा',
+    cn_mob: 'मोबाईल वापर', cd_mob: 'WhatsApp, Photos, Settings',
+    cn_learn: 'ऑनलाईन शिक्षण', cd_learn: 'YouTube, DIKSHA, ई-books',
+    cn_job: 'नोकरी व कौशल्य', cd_job: 'Jobs, Skill India',
+    cn_agri: 'शेती माहिती', cd_agri: 'हवामान, बाजारभाव',
+    cn_emerg: 'आपत्कालीन', 
+    nav_home: 'मुख्यपृष्ठ', nav_ai: 'AI साथी', nav_bm: 'जतन केलेले', nav_help: 'मदत',
+    ai_screen_title: 'AI साथी', ai_status_text: 'ऑनलाईन आहे',
+    emerg_title: 'आपत्कालीन सेवा', emerg_banner_title: 'संकट असेल तर लगेच कॉल करा!',
+    emerg_banner_sub: 'हे सर्व नंबर 24 तास उपलब्ध आहेत',
+    e_police: 'पोलीस', e_amb: 'रुग्णवाहिका', e_fire: 'अग्निशमन', e_women: 'महिला हेल्पलाईन',
+    e_cyber: 'सायबर फसवणूक हेल्पलाईन',
+    emerg_safety_title: '🛡️ सुरक्षा टिप्स',
+    bm_title: 'जतन केलेले', help_title: 'मदत केंद्र',
+    search_placeholder: 'शोधा...',
+    ai_placeholder: 'येथे प्रश्न लिहा...',
+    ai_welcome: 'नमस्कार! 🙏 मी तुमचा डिजिटल साथी आहे.\n\nतुम्हाला कोणताही प्रश्न विचारा — UPI, सरकारी योजना, मोबाईल वापर किंवा इतर कुठलाही विषय.\n\nमी मराठी आणि हिंदी मध्ये उत्तर देईन! 😊',
+    daily_tip: 'कोणीही फोनवर OTP विचारला तर कधीही सांगू नका. बँक किंवा सरकार कधीच OTP मागत नाही.',
+    fb_useful: 'उपयुक्त होते का?', fb_easy: 'सोपे समजले का?',
+    saved_ok: '✅ जतन केले!', removed_ok: '🗑️ काढले!',
+    share_wa: '📤 WhatsApp वर शेअर करा',
+    bm_empty: 'अजून काही जतन केले नाही\nआवडलेले विषय ⭐ दाबून जतन करा',
+  },
+  hi: {
+    home_title: 'डिजिटल साथी', home_tagline: 'आपका डिजिटल साथी',
+    tip_label: 'आज की टिप', popular_label: 'लोकप्रिय विषय', popular_sticker: 'नया',
+    cats_label: 'सभी श्रेणियाँ',
+    ai_card_name: 'AI साथी से पूछें', ai_card_desc: 'हिंदी / मराठी में सवाल पूछें',
+    cn_pay: 'डिजिटल पेमेंट', cd_pay: 'UPI, QR कोड, पैसे भेजना',
+    cn_cyber: 'साइबर सुरक्षा', cd_cyber: 'फ्रॉड, OTP, स्कैम',
+    cn_govt: 'सरकारी योजना', cd_govt: 'PM योजनाएं, आवेदन',
+    cn_mob: 'मोबाइल उपयोग', cd_mob: 'WhatsApp, Photos, Settings',
+    cn_learn: 'ऑनलाइन शिक्षा', cd_learn: 'YouTube, DIKSHA, ई-books',
+    cn_job: 'नौकरी व कौशल', cd_job: 'Jobs, Skill India',
+    cn_agri: 'कृषि जानकारी', cd_agri: 'मौसम, बाजार भाव',
+    cn_emerg: 'आपातकालीन',
+    nav_home: 'होम', nav_ai: 'AI साथी', nav_bm: 'सहेजे', nav_help: 'मदद',
+    ai_screen_title: 'AI साथी', ai_status_text: 'ऑनलाइन है',
+    emerg_title: 'आपातकालीन सेवा', emerg_banner_title: 'संकट हो तो तुरंत कॉल करें!',
+    emerg_banner_sub: 'ये सभी नंबर 24 घंटे उपलब्ध हैं',
+    e_police: 'पुलिस', e_amb: 'एम्बुलेंस', e_fire: 'दमकल', e_women: 'महिला हेल्पलाइन',
+    e_cyber: 'साइबर फ्रॉड हेल्पलाइन',
+    emerg_safety_title: '🛡️ सुरक्षा टिप्स',
+    bm_title: 'सहेजे गए', help_title: 'सहायता केंद्र',
+    search_placeholder: 'खोजें...',
+    ai_placeholder: 'यहाँ सवाल लिखें...',
+    ai_welcome: 'नमस्ते! 🙏 मैं आपका डिजिटल साथी हूँ।\n\nकोई भी सवाल पूछें — UPI, सरकारी योजनाएं, मोबाइल उपयोग या कोई भी विषय।\n\nमैं हिंदी और मराठी में जवाब दूँगा! 😊',
+    daily_tip: 'कोई भी फोन पर OTP माँगे तो कभी मत बताइए। बैंक या सरकार कभी OTP नहीं माँगती।',
+    fb_useful: 'क्या उपयोगी था?', fb_easy: 'क्या आसान लगा?',
+    saved_ok: '✅ सहेज लिया!', removed_ok: '🗑️ हटा दिया!',
+    share_wa: '📤 WhatsApp पर शेयर करें',
+    bm_empty: 'अभी कुछ सहेजा नहीं\nपसंदीदा विषय ⭐ दबाकर सहेजें',
+  }
+};
+
+// ── CONTENT DATA ──
+const CONTENT = {
+  payments: {
+    icon: '💸', colorClass: 'header-saffron',
+    title: { mr: 'डिजिटल पेमेंट', hi: 'डिजिटल पेमेंट' },
+    subtitle: { mr: 'UPI, QR कोड, BHIM', hi: 'UPI, QR कोड, BHIM' },
+    guides: [
+      {
+        id: 'upi', icon: '📲',
+        title: { mr: 'UPI पेमेंट कसे करावे', hi: 'UPI पेमेंट कैसे करें' },
+        steps: {
+          mr: ['PhonePe, GPay किंवा Paytm app उघडा', 'खाली "Send Money" बटण दाबा', 'मित्राचा मोबाईल नंबर किंवा UPI ID टाका', 'पैशाची रक्कम टाका', 'तुमचा 4/6 अंकी UPI PIN टाका', '✅ पेमेंट पूर्ण!'],
+          hi: ['PhonePe, GPay या Paytm खोलें', 'नीचे "Send Money" दबाएं', 'दोस्त का मोबाइल या UPI ID डालें', 'रकम डालें', 'अपना 4/6 अंक UPI PIN डालें', '✅ पेमेंट हो गया!']
+        },
+        tips: { mr: ['पैसे पाठवण्याआधी नाव नीट तपासा', 'UPI PIN कधीही कुणाला सांगू नका', 'छोटी रक्कम आधी पाठवून तपासा'], hi: ['पैसे भेजने से पहले नाम जाँचें', 'UPI PIN कभी किसी को न बताएं', 'पहले छोटी रकम भेजकर जाँचें'] },
+        mistakes: { mr: ['चुकीच्या नंबरला पैसे', 'PIN इतरांना सांगणे'], hi: ['गलत नंबर पर पैसे', 'PIN दूसरों को बताना'] }
+      },
+      {
+        id: 'qr', icon: '📷',
+        title: { mr: 'QR कोड स्कॅन कसे करावे', hi: 'QR कोड कैसे स्कैन करें' },
+        steps: {
+          mr: ['Payment app उघडा (GPay, PhonePe)', '"Scan QR" बटण दाबा', 'दुकानदाराचा QR कोड कॅमेऱ्याने स्कॅन करा', 'रक्कम दिसेल - नीट तपासा', 'UPI PIN टाका', '✅ पेमेंट झाले!'],
+          hi: ['Payment app खोलें', '"Scan QR" दबाएं', 'दुकानदार का QR कोड कैमरे से स्कैन करें', 'रकम दिखेगी - जाँचें', 'UPI PIN डालें', '✅ भुगतान हो गया!']
+        },
+        tips: { mr: ['QR कोड स्कॅन करताना नाव तपासा', 'पेमेंटनंतर SMS येतो — जपून ठेवा'], hi: ['QR स्कैन करते वक्त नाम जाँचें', 'पेमेंट के बाद SMS आएगा — रखें'] },
+        mistakes: { mr: ['अनोळखी QR स्कॅन करणे', 'रक्कम न तपासता पे करणे'], hi: ['अनजान QR स्कैन करना', 'रकम जाँचे बिना pay करना'] }
+      },
+      {
+        id: 'balance', icon: '💰',
+        title: { mr: 'बँक बॅलन्स कसे तपासावे', hi: 'बैंक बैलेंस कैसे जाँचें' },
+        steps: {
+          mr: ['*99# डायल करा (सर्व नेटवर्कवर)', 'किंवा बँकेचा toll-free नंबर डायल करा', 'किंवा ATM मध्ये Mini Statement काढा', 'PhonePe/GPay मध्ये "Check Balance" दाबा'],
+          hi: ['*99# डायल करें (सभी नेटवर्क)', 'या बैंक का toll-free नंबर डायल करें', 'या ATM में Mini Statement निकालें', 'PhonePe/GPay में "Check Balance" दबाएं']
+        },
+        tips: { mr: ['*99# पूर्णपणे मोफत आहे', 'इंटरनेट नसताना देखील चालते'], hi: ['*99# बिल्कुल मुफ्त है', 'बिना इंटरनेट के भी काम करता है'] },
+        mistakes: { mr: ['PIN इतरांना सांगणे'], hi: ['PIN किसी को बताना'] }
+      }
+    ]
+  },
+  cyber: {
+    icon: '🔐', colorClass: 'header-red',
+    title: { mr: 'सायबर सुरक्षा', hi: 'साइबर सुरक्षा' },
+    subtitle: { mr: 'फ्रॉड ओळखा, स्वतःला वाचवा', hi: 'फ्रॉड पहचानें, खुद को बचाएं' },
+    guides: [
+      {
+        id: 'otp', icon: '🔑',
+        title: { mr: 'OTP फसवणूक कशी ओळखावी', hi: 'OTP धोखाधड़ी कैसे पहचानें' },
+        steps: {
+          mr: ['OTP म्हणजे One Time Password — फक्त तुमच्यासाठी', 'बँक, IRCTC, Aadhaar कधीही OTP मागत नाही', 'कोणी "बक्षीस मिळाले" म्हणून OTP मागेल', 'लगेच फोन ठेवा — हे फसवणूक आहे', 'कुणालाही OTP सांगू नका'],
+          hi: ['OTP यानी One Time Password — सिर्फ आपके लिए', 'बैंक, IRCTC, Aadhaar कभी OTP नहीं माँगते', 'कोई "इनाम मिला" बोलकर OTP माँगेगा', 'तुरंत फोन रखें — यह धोखा है', 'किसी को भी OTP न बताएं']
+        },
+        tips: { mr: ['OTP = फक्त तुमचा'], hi: ['OTP = सिर्फ आपका'] },
+        mistakes: { mr: ['OTP सांगणे', 'अनोळखी लिंकवर क्लिक करणे'], hi: ['OTP बताना', 'अनजान लिंक पर क्लिक करना'] }
+      },
+      {
+        id: 'fake', icon: '⚠️',
+        title: { mr: 'खोटे मेसेज ओळखा', hi: 'झूठे संदेश पहचानें' },
+        steps: {
+          mr: ['"तुम्हाला ₹50,000 बक्षीस मिळाले!" — खोटे आहे', '"तुमचे खाते बंद होईल!" — बँक असे मेसेज देत नाही', 'अनोळखी लिंकवर क्लिक करू नका', 'कोणताही app download करण्यापूर्वी Play Store वरच बघा', 'संशय आल्यास कुटुंबाला सांगा'],
+          hi: ['"आपको ₹50,000 इनाम मिला!" — झूठ है', '"खाता बंद होगा!" — बैंक ऐसा नहीं करती', 'अनजान लिंक पर क्लिक न करें', 'कोई भी app सिर्फ Play Store से डाउनलोड करें', 'शक हो तो परिवार को बताएं']
+        },
+        tips: { mr: ['मोठे बक्षीस असते तर ते खोटे असते'], hi: ['बड़ा इनाम है तो झूठ है'] },
+        mistakes: { mr: ['WhatsApp लिंकवर विश्वास ठेवणे'], hi: ['WhatsApp लिंक पर भरोसा करना'] }
+      },
+      {
+        id: 'password', icon: '🔒',
+        title: { mr: 'मजबूत पासवर्ड कसा बनवावा', hi: 'मजबूत पासवर्ड कैसे बनाएं' },
+        steps: {
+          mr: ['कमीत कमी 8 अक्षरे वापरा', 'अक्षरे + अंक + चिन्हे (!, @, #) वापरा', 'जन्मतारीख किंवा नाव वापरू नका', 'प्रत्येक app साठी वेगळा पासवर्ड', 'पासवर्ड कुणालाही सांगू नका'],
+          hi: ['कम से कम 8 अक्षर रखें', 'अक्षर + नंबर + चिन्ह (!, @, #) रखें', 'जन्म तारीख या नाम मत रखें', 'हर app का अलग पासवर्ड', 'पासवर्ड किसी को मत बताएं']
+        },
+        tips: { mr: ['उदा: Ram@2024! — हे चांगले आहे'], hi: ['उदा: Ram@2024! — यह अच्छा है'] },
+        mistakes: { mr: ['123456 किंवा नाव वापरणे'], hi: ['123456 या नाम रखना'] }
+      }
+    ]
+  },
+  govt: {
+    icon: '🏛️', colorClass: 'header-blue',
+    title: { mr: 'सरकारी योजना', hi: 'सरकारी योजनाएं' },
+    subtitle: { mr: 'तुमच्यासाठी सरकारी मदत', hi: 'आपके लिए सरकारी मदद' },
+    guides: [
+      {
+        id: 'pmkisan', icon: '🌾',
+        title: { mr: 'PM किसान योजना', hi: 'PM किसान योजना' },
+        steps: {
+          mr: ['pmkisan.gov.in वेबसाईट उघडा', '"New Farmer Registration" वर क्लिक करा', 'Aadhaar नंबर व मोबाईल नंबर टाका', 'जमिनीची माहिती भरा', 'Submit करा — OTP येईल', 'नोंदणी पूर्ण! दर 4 महिन्यांनी ₹2000 खात्यात'],
+          hi: ['pmkisan.gov.in खोलें', '"New Farmer Registration" दबाएं', 'Aadhaar और मोबाइल नंबर डालें', 'जमीन की जानकारी भरें', 'Submit करें — OTP आएगा', 'पंजीकरण हो गया! हर 4 महीने ₹2000']
+        },
+        tips: { mr: ['हे सरकारी पैसे आहेत — मोफत आहे', 'दलालाला पैसे देण्याची गरज नाही'], hi: ['यह सरकारी पैसा है — मुफ्त है', 'दलाल को पैसे देने की जरूरत नहीं'] },
+        mistakes: { mr: ['खाजगी दुकानातून अर्ज करणे'], hi: ['प्राइवेट दुकान से आवेदन करना'] }
+      },
+      {
+        id: 'ayushman', icon: '🏥',
+        title: { mr: 'आयुष्मान भारत योजना', hi: 'आयुष्मान भारत योजना' },
+        steps: {
+          mr: ['pmjay.gov.in वर जा', '"Am I Eligible?" दाबा', 'मोबाईल नंबर व Aadhaar टाका', 'पात्र असल्यास गोल्डन कार्ड मिळेल', 'CSC केंद्रात जाऊन कार्ड काढा', '₹5 लाख पर्यंत मोफत उपचार'],
+          hi: ['pmjay.gov.in जाएं', '"Am I Eligible?" दबाएं', 'मोबाइल और Aadhaar डालें', 'पात्र हों तो गोल्डन कार्ड मिलेगा', 'CSC केंद्र में कार्ड बनवाएं', '₹5 लाख तक मुफ्त इलाज']
+        },
+        tips: { mr: ['हे मोफत आहे — कुठलेही शुल्क नाही'], hi: ['यह मुफ्त है — कोई शुल्क नहीं'] },
+        mistakes: { mr: ['पैसे देऊन कार्ड काढणे'], hi: ['पैसे देकर कार्ड बनवाना'] }
+      },
+      {
+        id: 'ration', icon: '🍚',
+        title: { mr: 'राशन कार्ड ऑनलाईन', hi: 'राशन कार्ड ऑनलाइन' },
+        steps: {
+          mr: ['mahafood.gov.in उघडा', '"नवीन राशन कार्ड" निवडा', 'आधार, फोटो, उत्पन्नाचा दाखला तयार ठेवा', 'फॉर्म भरा व submit करा', 'SMS येईल — Application ID जपा', 'तहसील कार्यालयातून कार्ड घ्या'],
+          hi: ['mahafood.gov.in खोलें', '"नया राशन कार्ड" चुनें', 'आधार, फोटो, आय प्रमाण तैयार रखें', 'फॉर्म भरें और submit करें', 'SMS आएगा — Application ID रखें', 'तहसील से कार्ड लें']
+        },
+        tips: { mr: ['ऑनलाईन अर्ज मोफत आहे'], hi: ['ऑनलाइन आवेदन मुफ्त है'] },
+        mistakes: { mr: ['दलालाकडून अर्ज करणे — पैसे वाया जातात'], hi: ['दलाल से करवाना — पैसे बर्बाद'] }
+      }
+    ]
+  },
+  mobile: {
+    icon: '📱', colorClass: 'header-purple',
+    title: { mr: 'मोबाईल वापर', hi: 'मोबाइल उपयोग' },
+    subtitle: { mr: 'स्मार्टफोन वापरायला शिका', hi: 'स्मार्टफोन चलाना सीखें' },
+    guides: [
+      {
+        id: 'whatsapp', icon: '💬',
+        title: { mr: 'WhatsApp कसे वापरावे', hi: 'WhatsApp कैसे चलाएं' },
+        steps: {
+          mr: ['WhatsApp app उघडा', 'खालील चॅट icon दाबा', 'Contact निवडा किंवा नंबर शोधा', 'Message लिहा', 'Send बटण दाबा (हिरवे बाण)', 'Camera icon दाबून photo पाठवा'],
+          hi: ['WhatsApp खोलें', 'नीचे चैट icon दबाएं', 'Contact चुनें या नंबर खोजें', 'Message लिखें', 'Send बटन दबाएं (हरा तीर)', 'Camera icon से फोटो भेजें']
+        },
+        tips: { mr: ['Blue ticks = message वाचले', 'Mute करता येते — Notifications बंद होतात'], hi: ['Blue ticks = message पढ़ा गया', 'Mute कर सकते हैं — Notifications बंद'] },
+        mistakes: { mr: ['अनोळखी लिंक शेअर करणे'], hi: ['अनजान लिंक शेयर करना'] }
+      },
+      {
+        id: 'camera', icon: '📷',
+        title: { mr: 'कॅमेरा व फोटो', hi: 'कैमरा और फोटो' },
+        steps: {
+          mr: ['Camera app उघडा', 'शटर बटण दाबून फोटो काढा', 'Gallery मध्ये फोटो जतन होतो', 'Google Photos app — आपोआप backup होते', 'WhatsApp वर शेअर करण्यासाठी Attach करा'],
+          hi: ['Camera app खोलें', 'शटर बटन दबाकर फोटो लें', 'Gallery में फोटो सहेजता है', 'Google Photos — अपने आप backup होता है', 'WhatsApp पर शेयर करने के लिए Attach करें']
+        },
+        tips: { mr: ['Google Photos मोफत 15GB storage देते'], hi: ['Google Photos मुफ्त 15GB storage देता है'] },
+        mistakes: { mr: ['महत्त्वाचे documents delete करणे'], hi: ['जरूरी documents delete करना'] }
+      }
+    ]
+  },
+  learning: {
+    icon: '🎓', colorClass: 'header-teal',
+    title: { mr: 'ऑनलाईन शिक्षण', hi: 'ऑनलाइन शिक्षा' },
+    subtitle: { mr: 'मोफत शिका, पुढे जा', hi: 'मुफ्त सीखें, आगे बढ़ें' },
+    guides: [
+      {
+        id: 'youtube', icon: '▶️',
+        title: { mr: 'YouTube वर शिकणे', hi: 'YouTube से सीखना' },
+        steps: {
+          mr: ['YouTube app उघडा', 'Search box मध्ये मराठी/हिंदी मध्ये लिहा', 'उदा: "UPI कसे करावे मराठी"', 'Video निवडा आणि बघा', 'आवडल्यास 👍 दाबा, Save करा', 'इंटरनेट नसताना Download करा'],
+          hi: ['YouTube app खोलें', 'Search box में हिंदी में लिखें', 'उदा: "UPI कैसे करें हिंदी"', 'Video चुनें और देखें', 'पसंद आए तो 👍 दबाएं, Save करें', 'बिना इंटरनेट Download करें']
+        },
+        tips: { mr: ['मराठी tutorials खूप आहेत — मोफत'], hi: ['हिंदी tutorials बहुत हैं — मुफ्त'] },
+        mistakes: { mr: ['"Subscribe" साठी पैसे देणे — ते मोफत असते'], hi: ['"Subscribe" के लिए पैसे देना — यह मुफ्त है'] }
+      },
+      {
+        id: 'diksha', icon: '📚',
+        title: { mr: 'DIKSHA App — मोफत शिक्षण', hi: 'DIKSHA App — मुफ्त शिक्षा' },
+        steps: {
+          mr: ['Play Store वरून DIKSHA app डाउनलोड करा', 'Maharashtra निवडा', 'इयत्ता निवडा', 'विषय निवडा आणि शिका', 'Offline साठी Content Download करा'],
+          hi: ['Play Store से DIKSHA app डाउनलोड करें', 'Maharashtra या अपना राज्य चुनें', 'कक्षा चुनें', 'विषय चुनें और सीखें', 'Offline के लिए Content Download करें']
+        },
+        tips: { mr: ['सरकारी app — 100% मोफत', 'इंटरनेट नसताना देखील चालते'], hi: ['सरकारी app — 100% मुफ्त', 'बिना इंटरनेट भी चलता है'] },
+        mistakes: { mr: ['नकली DIKSHA apps डाउनलोड करणे'], hi: ['नकली DIKSHA apps डाउनलोड करना'] }
+      }
+    ]
+  },
+  jobs: {
+    icon: '💼', colorClass: 'header-indigo',
+    title: { mr: 'नोकरी व कौशल्य', hi: 'नौकरी व कौशल' },
+    subtitle: { mr: 'ऑनलाईन नोकरी शोधा', hi: 'ऑनलाइन नौकरी खोजें' },
+    guides: [
+      {
+        id: 'job', icon: '🔍',
+        title: { mr: 'ऑनलाईन नोकरी कशी शोधावी', hi: 'ऑनलाइन नौकरी कैसे खोजें' },
+        steps: {
+          mr: ['ncs.gov.in — सरकारी नोकरी portal', 'तुमचे नाव, शिक्षण, skill भरा', 'जवळच्या नोकऱ्या पाहा', 'Apply बटण दाबा', 'Resume Upload करा (PDF मध्ये)'],
+          hi: ['ncs.gov.in — सरकारी नौकरी portal', 'नाम, शिक्षा, skill भरें', 'पास की नौकरियाँ देखें', 'Apply बटन दबाएं', 'Resume Upload करें (PDF में)']
+        },
+        tips: { mr: ['NCS portal मोफत आहे', 'मोबाईलवरून देखील apply होते'], hi: ['NCS portal मुफ्त है', 'मोबाइल से भी apply हो सकता है'] },
+        mistakes: { mr: ['पैसे देऊन नोकरी मिळवणे — फसवणूक असते'], hi: ['पैसे देकर नौकरी लेना — धोखा होता है'] }
+      },
+      {
+        id: 'skill', icon: '🎯',
+        title: { mr: 'Skill India — मोफत Training', hi: 'Skill India — मुफ्त Training' },
+        steps: {
+          mr: ['skillindia.gov.in वर जा', '"Find a Course" दाबा', 'तुमचे राज्य व जिल्हा निवडा', 'आवडीचा course निवडा', 'Enroll करा — Certificate मिळते', 'Certificate असल्यास नोकरी सोपी होते'],
+          hi: ['skillindia.gov.in जाएं', '"Find a Course" दबाएं', 'राज्य और जिला चुनें', 'पसंदीदा course चुनें', 'Enroll करें — Certificate मिलता है', 'Certificate से नौकरी आसान होती है']
+        },
+        tips: { mr: ['मोफत training + certificate', 'सरकारी मान्यताप्राप्त'], hi: ['मुफ्त training + certificate', 'सरकारी मान्यता प्राप्त'] },
+        mistakes: { mr: ['नकली skill courses मध्ये पैसे घालणे'], hi: ['नकली courses में पैसे लगाना'] }
+      }
+    ]
+  },
+  agri: {
+    icon: '🌾', colorClass: 'header-green',
+    title: { mr: 'शेती माहिती', hi: 'कृषि जानकारी' },
+    subtitle: { mr: 'हवामान, बाजार, सरकारी मदत', hi: 'मौसम, बाज़ार, सरकारी मदद' },
+    guides: [
+      {
+        id: 'weather', icon: '☁️',
+        title: { mr: 'हवामान अंदाज', hi: 'मौसम का पूर्वानुमान' },
+        steps: {
+          mr: ['Meghdoot app Play Store वरून डाउनलोड करा', 'तुमचा जिल्हा निवडा', '7 दिवसांचा हवामान अंदाज पाहा', 'पावसाचा अंदाज पाहून पेरणी ठरवा', 'IMD website: mausam.imd.gov.in'],
+          hi: ['Meghdoot app Play Store से डाउनलोड करें', 'अपना जिला चुनें', '7 दिनों का मौसम देखें', 'बारिश का अंदाजा देखकर बुआई तय करें', 'IMD website: mausam.imd.gov.in']
+        },
+        tips: { mr: ['Meghdoot app शेतकऱ्यांसाठी मोफत'], hi: ['Meghdoot app किसानों के लिए मुफ्त'] },
+        mistakes: { mr: ['फक्त अंदाजावर अवलंबून राहणे'], hi: ['केवल अनुमान पर निर्भर रहना'] }
+      },
+      {
+        id: 'market', icon: '📊',
+        title: { mr: 'बाजारभाव कसे तपासावे', hi: 'मंडी भाव कैसे देखें' },
+        steps: {
+          mr: ['agmarknet.gov.in उघडा', 'राज्य निवडा → महाराष्ट्र', 'बाजार समिती निवडा', 'वस्तू निवडा (कांदा, टोमॅटो इ.)', 'आजचे भाव दिसतील'],
+          hi: ['agmarknet.gov.in खोलें', 'राज्य चुनें', 'मंडी चुनें', 'सामान चुनें (प्याज, टमाटर आदि)', 'आज का भाव दिखेगा']
+        },
+        tips: { mr: ['विकण्याआधी नेहमी भाव तपासा', 'Kisan Suvidha app देखील उपयुक्त'], hi: ['बेचने से पहले भाव जाँचें', 'Kisan Suvidha app भी उपयोगी'] },
+        mistakes: { mr: ['भाव न तपासता विकणे'], hi: ['भाव जाँचे बिना बेचना'] }
+      }
+    ]
+  }
+};
+
+// AI responses (offline fallback)
+const AI_FALLBACK = {
+  mr: {
+    upi: 'UPI पेमेंट करण्यासाठी:\n1. PhonePe किंवा GPay उघडा\n2. Send Money दाबा\n3. मोबाईल नंबर टाका\n4. रक्कम लिहा\n5. UPI PIN टाका\n✅ पेमेंट झाले!',
+    otp: 'OTP कधीही सांगू नका!\n🚫 बँक OTP मागत नाही\n🚫 सरकार OTP मागत नाही\n⚠️ कोणी मागितल्यास फोन ठेवा\n📞 1930 वर कळवा',
+    default: 'तुमचा प्रश्न समजला. अधिक माहितीसाठी खालील श्रेणी पाहा किंवा AI Assistant वापरा. तुम्ही ChatGPT, Gemini किंवा Perplexity वापरून देखील उत्तर मिळवू शकता.'
+  },
+  hi: {
+    upi: 'UPI पेमेंट के लिए:\n1. PhonePe या GPay खोलें\n2. Send Money दबाएं\n3. मोबाइल नंबर डालें\n4. रकम लिखें\n5. UPI PIN डालें\n✅ पेमेंट हो गया!',
+    otp: 'OTP कभी मत बताइए!\n🚫 बैंक OTP नहीं माँगती\n🚫 सरकार OTP नहीं माँगती\n⚠️ कोई माँगे तो फोन रखें\n📞 1930 पर बताएं',
+    default: 'आपका सवाल समझ आया। अधिक जानकारी के लिए नीचे की श्रेणियाँ देखें या AI Assistant उपयोग करें। ChatGPT, Gemini या Perplexity से भी जवाब पा सकते हैं।'
+  }
+};
+
+// ══════════════════════════════════════════
+// INIT
+// ══════════════════════════════════════════
+window.onload = () => {
+  // Check saved lang
+  const saved = localStorage.getItem('ds_lang');
+  if (saved) { currentLang = saved; showHome(); }
+};
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('ds_lang', lang);
+  applyLang();
+  showHome();
+}
+
+function switchLang() {
+  currentLang = currentLang === 'mr' ? 'hi' : 'mr';
+  localStorage.setItem('ds_lang', currentLang);
+  applyLang();
+  showToast(currentLang === 'mr' ? '🔄 मराठी केले' : '🔄 हिंदी किया');
+}
+
+function applyLang() {
+  const t = T[currentLang];
+  document.getElementById('home-title').textContent = t.home_title;
+  document.getElementById('home-tagline').textContent = t.home_tagline;
+  document.getElementById('tip-label').textContent = t.tip_label;
+  document.getElementById('popular-label').textContent = t.popular_label;
+  document.getElementById('popular-sticker').textContent = t.popular_sticker;
+  document.getElementById('cats-label').textContent = t.cats_label;
+  document.getElementById('ai-card-name').textContent = t.ai_card_name;
+  document.getElementById('ai-card-desc').textContent = t.ai_card_desc;
+  document.getElementById('cn-pay').textContent = t.cn_pay;
+  document.getElementById('cd-pay').textContent = t.cd_pay;
+  document.getElementById('cn-cyber').textContent = t.cn_cyber;
+  document.getElementById('cd-cyber').textContent = t.cd_cyber;
+  document.getElementById('cn-govt').textContent = t.cn_govt;
+  document.getElementById('cd-govt').textContent = t.cd_govt;
+  document.getElementById('cn-mob').textContent = t.cn_mob;
+  document.getElementById('cd-mob').textContent = t.cd_mob;
+  document.getElementById('cn-learn').textContent = t.cn_learn;
+  document.getElementById('cd-learn').textContent = t.cd_learn;
+  document.getElementById('cn-job').textContent = t.cn_job;
+  document.getElementById('cd-job').textContent = t.cd_job;
+  document.getElementById('cn-agri').textContent = t.cn_agri;
+  document.getElementById('cd-agri').textContent = t.cd_agri;
+  document.getElementById('cn-emerg').textContent = t.cn_emerg;
+  document.getElementById('nav-home').textContent = t.nav_home;
+  document.getElementById('nav-ai').textContent = t.nav_ai;
+  document.getElementById('nav-bm').textContent = t.nav_bm;
+  document.getElementById('nav-help').textContent = t.nav_help;
+  document.getElementById('daily-tip-text').textContent = t.daily_tip;
+  document.getElementById('ai-screen-title').textContent = t.ai_screen_title;
+  document.getElementById('ai-status-text').textContent = t.ai_status_text;
+  document.getElementById('emerg-title').textContent = t.emerg_title;
+  document.getElementById('emerg-banner-title').textContent = t.emerg_banner_title;
+  document.getElementById('emerg-banner-sub').textContent = t.emerg_banner_sub;
+  document.getElementById('e-police').textContent = t.e_police;
+  document.getElementById('e-amb').textContent = t.e_amb;
+  document.getElementById('e-fire').textContent = t.e_fire;
+  document.getElementById('e-women').textContent = t.e_women;
+  document.getElementById('e-cyber').textContent = t.e_cyber;
+  document.getElementById('emerg-safety-title').textContent = t.emerg_safety_title;
+  document.getElementById('bm-title').textContent = t.bm_title;
+  document.getElementById('help-title').textContent = t.help_title;
+  document.getElementById('search-input').placeholder = t.search_placeholder;
+  document.getElementById('ai-input').placeholder = t.ai_placeholder;
+  document.getElementById('ai-welcome-msg').innerHTML = t.ai_welcome.replace(/\n/g, '<br>');
+
+  // Popular chips
+  if (currentLang === 'hi') {
+    document.getElementById('popular-scroll').innerHTML = `
+      <div class="pop-chip" onclick="openContent('upi')">💸 UPI पेमेंट</div>
+      <div class="pop-chip" onclick="openContent('otp')">🔐 OTP सुरक्षा</div>
+      <div class="pop-chip" onclick="openContent('pmkisan')">🌾 PM किसान</div>
+      <div class="pop-chip" onclick="openContent('job')">💼 नौकरी खोजें</div>
+      <div class="pop-chip" onclick="openContent('fake')">⚠️ धोखा बचाएं</div>
+    `;
+  } else {
+    document.getElementById('popular-scroll').innerHTML = `
+      <div class="pop-chip" onclick="openContent('upi')">💸 UPI पेमेंट</div>
+      <div class="pop-chip" onclick="openContent('otp')">🔐 OTP सुरक्षा</div>
+      <div class="pop-chip" onclick="openContent('pmkisan')">🌾 PM किसान</div>
+      <div class="pop-chip" onclick="openContent('job')">💼 नोकरी शोधा</div>
+      <div class="pop-chip" onclick="openContent('fake')">⚠️ फसवणूक टाळा</div>
+    `;
+  }
+}
+
+// ══════════════════════════════════════════
+// SCREEN NAVIGATION
+// ══════════════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (screenHistory[screenHistory.length-1] !== id) screenHistory.push(id);
+  if (id === 'bookmark-screen') renderBookmarks();
+  if (id === 'help-screen') renderHelp();
+}
+
+function showHome() {
+  applyLang();
+  showScreen('home-screen');
+  screenHistory = ['home-screen'];
+}
+
+function goBack() {
+  screenHistory.pop();
+  const prev = screenHistory[screenHistory.length-1] || 'home-screen';
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(prev).classList.add('active');
+}
+
+// ══════════════════════════════════════════
+// CATEGORIES & CONTENT
+// ══════════════════════════════════════════
+function openCategory(catKey) {
+  currentCategory = catKey;
+  const cat = CONTENT[catKey];
+  if (!cat) return;
+  
+  const bar = document.getElementById('content-header-bar');
+  bar.className = 'top-bar ' + cat.colorClass;
+  document.getElementById('content-screen-title').textContent = cat.icon + ' ' + cat.title[currentLang];
+  document.getElementById('content-screen-sub').textContent = cat.subtitle[currentLang];
+  
+  const body = document.getElementById('content-body-area');
+  body.innerHTML = '';
+  
+  cat.guides.forEach((guide, idx) => {
+    const card = document.createElement('div');
+    card.className = 'guide-card';
+    card.id = 'guide-' + guide.id;
+    card.innerHTML = `
+      <div class="guide-header" onclick="toggleGuide('${guide.id}')">
+        <div class="guide-num">${guide.icon}</div>
+        <div class="guide-title">${guide.title[currentLang]}</div>
+        <div class="guide-expand">▼</div>
+      </div>
+      <div class="guide-content">
+        ${guide.steps[currentLang].map((s,i) => `
+          <div class="guide-step">
+            <div class="step-num">${i+1}</div>
+            <div class="step-text">${s}</div>
+          </div>`).join('')}
+        <div class="tip-box">
+          <div class="tip-box-title">✅ ${currentLang==='mr'?'सुरक्षा टिप्स':'सुरक्षा टिप्स'}</div>
+          ${guide.tips[currentLang].map(t=>`<div class="tip-box-item">💚 ${t}</div>`).join('')}
+        </div>
+        <div class="warn-box">
+          <div class="warn-box-title">⚠️ ${currentLang==='mr'?'चुका टाळा':'गलतियाँ टालें'}</div>
+          ${guide.mistakes[currentLang].map(m=>`<div class="tip-box-item" style="color:#E65100">❌ ${m}</div>`).join('')}
+        </div>
+        <div class="feedback-row">
+          <button class="fb-btn fb-yes" onclick="giveFeedback('${guide.id}','yes',this)">👍 ${currentLang==='mr'?'हो, उपयुक्त':'हाँ, उपयोगी'}</button>
+          <button class="fb-btn fb-no" onclick="giveFeedback('${guide.id}','no',this)">👎 ${currentLang==='mr'?'नाही':'नहीं'}</button>
+        </div>
+        <button class="share-btn" onclick="shareWhatsApp('${guide.title[currentLang]}')">
+          ${T[currentLang].share_wa}
+        </button>
+      </div>`;
+    body.appendChild(card);
+  });
+  
+  // Update bookmark button
+  updateBmBtn();
+  showScreen('content-screen');
+}
+
+function openContent(id) {
+  // Find which category has this content
+  for (const [catKey, cat] of Object.entries(CONTENT)) {
+    const found = cat.guides.find(g => g.id === id);
+    if (found) {
+      openCategory(catKey);
+      setTimeout(() => toggleGuide(id), 300);
+      return;
+    }
+  }
+}
+
+function toggleGuide(id) {
+  const card = document.getElementById('guide-' + id);
+  if (!card) return;
+  const wasOpen = card.classList.contains('open');
+  document.querySelectorAll('.guide-card.open').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) card.classList.add('open');
+}
+
+function giveFeedback(id, val, btn) {
+  const row = btn.parentElement;
+  row.querySelectorAll('.fb-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  showToast(val === 'yes' ? (currentLang==='mr'?'🙏 धन्यवाद! आनंद झाला.':'🙏 धन्यवाद! खुशी हुई.') : (currentLang==='mr'?'📝 आम्ही सुधारणा करू.':'📝 हम सुधार करेंगे.'));
+}
+
+function shareWhatsApp(title) {
+  const text = `डिजिटल साथी - ${title}\n\nहे माहिती डिजिटल साथी app वरून: तुमचा डिजिटल मित्र 📱🤝`;
+  window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank');
+}
+
+// ══════════════════════════════════════════
+// BOOKMARKS
+// ══════════════════════════════════════════
+function updateBmBtn() {
+  const btn = document.getElementById('bm-toggle-btn');
+  if (!btn || !currentCategory) return;
+  const saved = bookmarks.includes(currentCategory);
+  btn.textContent = saved ? '⭐' : '☆';
+  btn.style.background = saved ? 'rgba(255,179,0,0.3)' : 'rgba(255,255,255,0.2)';
+}
+
+function toggleBookmark() {
+  if (!currentCategory) return;
+  const idx = bookmarks.indexOf(currentCategory);
+  if (idx > -1) {
+    bookmarks.splice(idx, 1);
+    showToast(T[currentLang].removed_ok);
+  } else {
+    bookmarks.push(currentCategory);
+    showToast(T[currentLang].saved_ok);
+  }
+  localStorage.setItem('ds_bookmarks', JSON.stringify(bookmarks));
+  updateBmBtn();
+}
+
+function renderBookmarks() {
+  const list = document.getElementById('bm-list');
+  list.innerHTML = '';
+  if (bookmarks.length === 0) {
+    list.innerHTML = `<div class="bm-empty">
+      <div class="bm-empty-icon">⭐</div>
+      <div class="bm-empty-text">${T[currentLang].bm_empty.replace('\n','<br>')}</div>
+    </div>`;
+    return;
+  }
+  bookmarks.forEach(key => {
+    const cat = CONTENT[key];
+    if (!cat) return;
+    const item = document.createElement('div');
+    item.className = 'bm-item';
+    item.innerHTML = `
+      <div class="bm-icon">${cat.icon}</div>
+      <div class="bm-info">
+        <div class="bm-title">${cat.title[currentLang]}</div>
+        <div class="bm-cat">${cat.subtitle[currentLang]}</div>
+      </div>
+      <button class="bm-remove" onclick="removeBookmark('${key}')">🗑️</button>`;
+    item.addEventListener('click', (e) => { if (!e.target.classList.contains('bm-remove')) openCategory(key); });
+    list.appendChild(item);
+  });
+}
+
+function removeBookmark(key) {
+  bookmarks = bookmarks.filter(b => b !== key);
+  localStorage.setItem('ds_bookmarks', JSON.stringify(bookmarks));
+  renderBookmarks();
+  showToast(T[currentLang].removed_ok);
+}
+
+// ══════════════════════════════════════════
+// SEARCH
+// ══════════════════════════════════════════
+function doSearch(query) {
+  if (!query.trim()) return;
+  const q = query.toLowerCase();
+  const results = [];
+  for (const [catKey, cat] of Object.entries(CONTENT)) {
+    const t = cat.title[currentLang].toLowerCase();
+    if (t.includes(q)) results.push({ catKey, cat });
+    cat.guides.forEach(g => {
+      if (g.title[currentLang].toLowerCase().includes(q)) results.push({ catKey, cat });
+    });
+  }
+  // highlight matching chips
+  if (results.length > 0) {
+    const r = results[0];
+    if (query.length > 2) {
+      setTimeout(() => openCategory(r.catKey), 500);
+    }
+  }
+}
+
+// ══════════════════════════════════════════
+// AI ASSISTANT
+// ══════════════════════════════════════════
+function handleAiKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendAiMessage();
+  }
+}
+
+async function sendAiMessage() {
+  const input = document.getElementById('ai-input');
+  const msg = input.value.trim();
+  if (!msg) return;
+  input.value = '';
+
+  addChatBubble(msg, 'user');
+  const loadingId = addLoadingBubble();
+
+  chatHistory.push({ role: 'user', content: msg });
+
+  try {
+    const sysPrompt = currentLang === 'mr'
+      ? 'तुम्ही "डिजिटल साथी" AI आहात. तुम्ही भारतातील ग्रामीण वापरकर्त्यांना मदत करता. फक्त मराठी किंवा हिंदी मध्ये उत्तर द्या. अत्यंत सोप्या भाषेत, टप्प्याटप्प्याने, क्रमांकासह उत्तर द्या. डिजिटल पेमेंट, सायबर सुरक्षा, सरकारी योजना, मोबाईल वापर यावर मदत करा.'
+      : 'आप "डिजिटल साथी" AI हैं। आप भारत के ग्रामीण उपयोगकर्ताओं की मदद करते हैं। केवल हिंदी या मराठी में जवाब दें। बहुत सरल भाषा में, कदम-दर-कदम, नंबर के साथ जवाब दें। डिजिटल पेमेंट, साइबर सुरक्षा, सरकारी योजनाएं, मोबाइल उपयोग में मदद करें।';
+
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: sysPrompt,
+        messages: chatHistory.slice(-6)
+      })
+    });
+
+    const data = await res.json();
+    const reply = data.content?.[0]?.text || getOfflineReply(msg);
+    removeLoadingBubble(loadingId);
+    addChatBubble(reply, 'bot');
+    chatHistory.push({ role: 'assistant', content: reply });
+  } catch(e) {
+    removeLoadingBubble(loadingId);
+    const reply = getOfflineReply(msg);
+    addChatBubble(reply, 'bot');
+    chatHistory.push({ role: 'assistant', content: reply });
+  }
+}
+
+function getOfflineReply(msg) {
+  const m = msg.toLowerCase();
+  const fb = AI_FALLBACK[currentLang];
+  if (m.includes('upi') || m.includes('payment') || m.includes('पेमेंट')) return fb.upi;
+  if (m.includes('otp') || m.includes('fraud') || m.includes('फसवणूक') || m.includes('फ्रॉड')) return fb.otp;
+  return fb.default;
+}
+
+function addChatBubble(text, type) {
+  const area = document.getElementById('chat-area');
+  const div = document.createElement('div');
+  if (type === 'bot') {
+    div.innerHTML = `<div class="bot-avatar">🤖</div><div class="chat-bubble bot">${text.replace(/\n/g,'<br>')}</div>`;
+  } else {
+    div.style.display = 'flex';
+    div.style.justifyContent = 'flex-end';
+    div.innerHTML = `<div class="chat-bubble user">${text}</div>`;
+  }
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+  return div;
+}
+
+function addLoadingBubble() {
+  const area = document.getElementById('chat-area');
+  const id = 'loading-' + Date.now();
+  const div = document.createElement('div');
+  div.id = id;
+  div.innerHTML = `<div class="bot-avatar">🤖</div><div class="chat-bubble bot"><div class="loading-dots"><span></span><span></span><span></span></div></div>`;
+  area.appendChild(div);
+  area.scrollTop = area.scrollHeight;
+  return id;
+}
+
+function removeLoadingBubble(id) {
+  const el = document.getElementById(id);
+  if (el) el.remove();
+}
+
+function clearChat() {
+  chatHistory = [];
+  const area = document.getElementById('chat-area');
+  area.innerHTML = '';
+  addChatBubble(T[currentLang].ai_welcome, 'bot');
+}
+
+function openExtAI(service) {
+  const input = document.getElementById('ai-input');
+  const query = input.value.trim() || (currentLang==='mr'?'UPI पेमेंट कसे करावे':'UPI payment कैसे करें');
+  const context = currentLang==='mr' ? 'ग्रामीण भारतातील वापरकर्त्यासाठी मराठीत सांगा: ' : 'ग्रामीण भारत के लिए हिंदी में बताएं: ';
+  const urls = {
+    chatgpt: `https://chat.openai.com/?q=${encodeURIComponent(context+query)}`,
+    gemini: `https://gemini.google.com/app?text=${encodeURIComponent(context+query)}`,
+    perplexity: `https://www.perplexity.ai/search?q=${encodeURIComponent(context+query)}`
+  };
+  window.open(urls[service], '_blank');
+}
+
+// ══════════════════════════════════════════
+// VOICE INPUT
+// ══════════════════════════════════════════
+function startVoice(target) {
+  if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+    showToast(currentLang==='mr'?'आवाज ओळख उपलब्ध नाही':'आवाज पहचान उपलब्ध नहीं');
+    return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SR();
+  recognition.lang = currentLang === 'mr' ? 'mr-IN' : 'hi-IN';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  const micBtn = document.getElementById(target === 'ai' ? 'ai-mic-btn' : 'ai-mic-btn');
+  if (micBtn) micBtn.classList.add('listening');
+
+  recognition.onresult = (e) => {
+    const text = e.results[0][0].transcript;
+    if (target === 'ai') {
+      document.getElementById('ai-input').value = text;
+    } else {
+      document.getElementById('search-input').value = text;
+      doSearch(text);
+    }
+    if (micBtn) micBtn.classList.remove('listening');
+    showToast('🎤 ' + text);
+  };
+
+  recognition.onerror = () => {
+    if (micBtn) micBtn.classList.remove('listening');
+    showToast(currentLang==='mr'?'पुन्हा प्रयत्न करा':'दोबारा कोशिश करें');
+  };
+
+  recognition.onend = () => {
+    if (micBtn) micBtn.classList.remove('listening');
+  };
+
+  recognition.start();
+  showToast(currentLang==='mr'?'🎤 बोला...':'🎤 बोलें...');
+}
+
+// ══════════════════════════════════════════
+// EMERGENCY
+// ══════════════════════════════════════════
+function callNumber(num) {
+  window.location.href = `tel:${num}`;
+}
+
+// ══════════════════════════════════════════
+// HELP SCREEN
+// ══════════════════════════════════════════
+function renderHelp() {
+  const body = document.getElementById('help-body');
+  const isMr = currentLang === 'mr';
+  body.innerHTML = `
+    <div class="help-card">
+      <div class="help-card-title">📱 ${isMr?'App कसे वापरावे':'App कैसे उपयोग करें'}</div>
+      ${['🏠 मुख्यपृष्ठ वर सर्व श्रेणी दिसतात','🔍 वरती Search करा कोणताही विषय','💡 श्रेणीवर दाबा माहिती मिळवा','⭐ आवडलेले जतन करा','🤖 AI साथीला प्रश्न विचारा'].map(s=>`<div class="help-step"><div class="step-num">→</div><div class="step-text">${s}</div></div>`).join('')}
+    </div>
+    <div class="help-card">
+      <div class="help-card-title">🤖 ${isMr?'AI साथी कसा वापरावा':'AI साथी कैसे उपयोग करें'}</div>
+      ${(isMr?[
+        'खालच्या "AI साथी" बटणावर दाबा',
+        'तुमचा प्रश्न मराठी किंवा हिंदी मध्ये लिहा',
+        '🎤 दाबून बोलून देखील विचारता येते',
+        '➤ दाबून Send करा',
+        'AI उत्तर देईल — सोप्या भाषेत!'
+      ]:[
+        'नीचे "AI साथी" बटन दबाएं',
+        'अपना सवाल हिंदी या मराठी में लिखें',
+        '🎤 दबाकर बोलकर भी पूछ सकते हैं',
+        '➤ दबाकर Send करें',
+        'AI जवाब देगा — सरल भाषा में!'
+      ]).map(s=>`<div class="help-step"><div class="step-num">→</div><div class="step-text">${s}</div></div>`).join('')}
+    </div>
+    <div class="help-card" style="background:linear-gradient(135deg,#FFF3E0,#E8F5E9);border:2px solid var(--saffron);">
+      <div class="help-card-title">🙏 ${isMr?'महत्त्वाचे लक्षात ठेवा':'जरूरी बात याद रखें'}</div>
+      <div class="tip-box-item">🔒 ${isMr?'OTP कधीही सांगू नका':'OTP कभी मत बताएं'}</div>
+      <div class="tip-box-item">💰 ${isMr?'पैसे पाठवण्याआधी नाव तपासा':'पैसे भेजने से पहले नाम जाँचें'}</div>
+      <div class="tip-box-item">📞 ${isMr?'संशय आल्यास 1930 वर कॉल करा':'शक हो तो 1930 पर कॉल करें'}</div>
+      <div class="tip-box-item">🆓 ${isMr?'सरकारी योजना मोफत असतात':'सरकारी योजनाएं मुफ्त होती हैं'}</div>
+    </div>
+    <div style="text-align:center;padding:20px 16px;color:var(--text-light);font-size:12px;">
+      <div style="font-size:32px;margin-bottom:8px;">📱🤝</div>
+      <strong style="color:var(--saffron);">डिजिटल साथी</strong><br>
+      ${isMr?'तुमचा डिजिटल मित्र':'आपका डिजिटल साथी'}<br>
+      Digital India Initiative 🇮🇳
+    </div>
+    <div style="height:24px;"></div>
+  `;
+}
+
+// ══════════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════════
+let toastTimer;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+}
+</script>
+</body>
+</html>
